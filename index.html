@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B0F14" />
+  <title>FLIGHT PATHS — How Kyle Durepos and MR.INDIA build together</title>
+  <meta name="description" content="The methods Kyle Durepos and his assistant MR.INDIA developed together: contract-first work, sandboxed bee swarms, split review, the typed approval gate, sealed shipping and clean handoffs." />
+  <meta property="og:title" content="FLIGHT PATHS — How we build" />
+  <meta property="og:description" content="Agent work you can prove: the methods behind rizzstack, the bees and a season of shipped work." />
+  <meta property="og:image" content="./img/hero-hive.webp" />
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#loop">Skip to the loop</a>
+  <canvas id="hive" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="FLIGHT PATHS, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 48" aria-hidden="true"><use href="#hexstack"/></svg>
+      <span>flight<b>paths</b></span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#loop">Loop</a><a href="#methods">Methods</a><a href="#lanes">Lanes</a><a href="#gate">Gate</a><a href="#replay">Replay</a><a href="#shipped">Shipped</a><a href="#rules">Rules</a>
+    </nav>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <nav class="rail" aria-label="Section progress">
+    <a href="#top" data-spy="top" title="Top"></a><a href="#loop" data-spy="loop" title="The loop"></a><a href="#methods" data-spy="methods" title="Methods"></a><a href="#lanes" data-spy="lanes" title="Lanes"></a><a href="#gate" data-spy="gate" title="The gate"></a><a href="#replay" data-spy="replay" title="Replay"></a><a href="#shipped" data-spy="shipped" title="Shipped"></a><a href="#rules" data-spy="rules" title="Rules"></a>
+  </nav>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="hexstack" viewBox="0 0 40 48">
+        <path d="M20 36l9 5-9 5-9-5z" fill="#243242" stroke="#93A4B8" stroke-width="1"/>
+        <path d="M20 26l9 5-9 5-9-5z" fill="#1a2532" stroke="#93A4B8" stroke-width="1"/>
+        <path d="M20 16l9 5-9 5-9-5z" fill="#1d2a38" stroke="#54D3A1" stroke-width="1"/>
+        <path d="M20 4l10 6v1l-10 6-10-6v-1z" fill="#F0B86E"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-section="top">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Kyle Durepos <span class="x">×</span> MR.INDIA</p>
+        <h1 class="hero-title" aria-label="Flight paths"><span class="split">Flight</span><span class="split accent">paths</span></h1>
+        <p class="hero-lede reveal">How a human and his assistant built a way of working with a swarm of agents: what we ship, and the methods we use to ship it. In rizzstack’s words, <strong>agent work you can prove.</strong></p>
+        <div class="hero-cta reveal"><a class="btn btn-honey" href="#loop">Follow the loop</a><a class="btn btn-ghost" href="#gate">Try the gate</a></div>
+        <dl class="hero-stats reveal">
+          <div><dt>Merges approved by a click</dt><dd data-count="0">0</dd></div>
+          <div><dt>Bee cap on the worker PC</dt><dd data-count="12">12</dd></div>
+          <div><dt>Model lanes</dt><dd data-count="3">3</dd></div>
+          <div><dt>Force-pushes allowed</dt><dd>none</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-art tilt" data-tilt>
+        <img src="./img/hero-hive.webp" width="1280" height="720" alt="A floating honeycomb hive at night with glowing bees flying along honey and mint flight paths toward four stacked glowing hexagons." fetchpriority="high" />
+        <figcaption>The hive: four stacked layers (workflow, hyvv, bundlebees, Orbit). Orbit is the flight path bees take between objectives.</figcaption>
+      </figure>
+      <a class="scroll-cue" href="#loop" aria-label="Scroll to the loop"><span></span></a>
+    </section>
+
+    <!-- LOOP -->
+    <section id="loop" class="section" data-section="loop">
+      <header class="sec-head reveal"><p class="kicker">01 · The loop</p><h2>Six stops, one direction</h2><p class="sec-lede">Every piece of work travels the same circuit. Click a stop to see who holds it, or run a card around the loop.</p></header>
+      <div class="loop-wrap">
+        <figure class="loop-art reveal"><img src="./img/the-loop.webp" width="1280" height="720" loading="lazy" alt="A glowing circuit of hexagonal waypoints in the night sky: a lantern, a red patch-like beacon, a cluster of bees, an inspection lens, a honey-lit gate and a launch ramp." /></figure>
+        <div class="loop-ui reveal">
+          <svg id="loop-graph" viewBox="0 0 740 420" role="group" aria-label="The loop: Kyle, MR.INDIA, bees, review, Kyle gate, ship"></svg>
+          <div class="loop-detail" aria-live="polite"><p class="ld-role" id="ld-role"></p><h3 id="ld-name"></h3><p id="ld-text"></p><button class="btn btn-honey" id="loop-run" type="button">▶ Run a card around the loop</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODS -->
+    <section id="methods" class="section methods" data-section="methods">
+      <header class="sec-head reveal"><p class="kicker">02 · Methods</p><h2>Seven methods we built together</h2><p class="sec-lede">None of these came from a template. Each one was set by Kyle after something real happened, written down, and then kept.</p></header>
+      <div class="scrolly">
+        <div class="scrolly-stage" aria-hidden="true"><div class="stage-frame" id="stage"></div><div class="stage-n" id="stage-n">01</div></div>
+        <div class="scrolly-steps" id="method-steps"></div>
+      </div>
+    </section>
+
+    <!-- LANES -->
+    <section id="lanes" class="section" data-section="lanes">
+      <header class="sec-head reveal"><p class="kicker">03 · Routing</p><h2>Three lanes for the bees</h2><p class="sec-lede">Model choice is decided per card. Pick a card and watch where it goes.</p></header>
+      <div class="lanes reveal">
+        <div class="card-deck" id="card-deck" role="group" aria-label="Example cards"></div>
+        <div class="lane-board" id="lane-board"></div>
+        <p class="lane-why" id="lane-why" role="status">Choose a card.</p>
+      </div>
+    </section>
+
+    <!-- GATE -->
+    <section id="gate" class="section gate" data-section="gate">
+      <div class="gate-grid">
+        <figure class="gate-art reveal tilt" data-tilt><img src="./img/typed-gate.webp" width="1152" height="864" loading="lazy" alt="A monumental hexagonal gate glowing honey at night, a terminal pedestal in front of it and bees waiting." /></figure>
+        <div class="gate-ui reveal">
+          <p class="kicker">04 · The gate</p>
+          <h2>Try to merge without Kyle</h2>
+          <p class="sec-lede">A PR is ready: tests green, review posted, gitleaks clean. See what it takes to get it through.</p>
+          <div class="term" role="region" aria-label="Gate simulator">
+            <div class="term-bar"><i></i><i></i><i></i><span>gate · feat/audio-skills → main</span></div>
+            <ul class="checks" id="gate-checks">
+              <li class="ok">✓ ci-gate passed</li><li class="ok">✓ gitleaks: no leaks</li><li class="ok">✓ review on exact head</li><li class="pending" id="gate-line">○ typed approval line</li>
+            </ul>
+            <div class="gate-actions">
+              <button type="button" class="btn btn-ghost" id="gate-click">Approve (click)</button>
+              <button type="button" class="btn btn-ghost" id="gate-green">Merge because it’s green</button>
+            </div>
+            <form id="gate-form" class="gate-form" autocomplete="off">
+              <label for="gate-input" class="sr">Type the approval line</label>
+              <span class="prompt">›</span><input id="gate-input" type="text" spellcheck="false" placeholder="Kyle: yes, merge #3" />
+              <button class="btn btn-honey" type="submit">Submit</button>
+            </form>
+            <pre class="gate-log" id="gate-log" aria-live="polite"></pre>
+          </div>
+          <p class="fine">Simulation only. In real life the line has to come from Kyle himself; a relayed “Kyle said yes” is checked with Kyle first.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPLAY -->
+    <section id="replay" class="section" data-section="replay">
+      <header class="sec-head reveal"><p class="kicker">05 · Replay</p><h2>One afternoon, replayed</h2><p class="sec-lede">December 6, 2026: an audio feature built on a branch and parked at the gate, then a site published. Condensed and paraphrased from the real session; the commands and results are the real ones.</p></header>
+      <div class="replay reveal">
+        <div class="term big">
+          <div class="term-bar"><i></i><i></i><i></i><span>session replay</span><button type="button" id="replay-btn" class="mini">↻ replay</button></div>
+          <ol class="replay-lines" id="replay-lines" aria-live="off"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHIPPED -->
+    <section id="shipped" class="section shipped" data-section="shipped">
+      <header class="sec-head reveal"><p class="kicker">06 · Shipped</p><h2>A season of flight paths</h2><p class="sec-lede">Seven weeks of real work, October to December 2026: games, Hermes plugins, the stack itself, and the rules that grew out of it. Drag, scroll or use the arrows.</p></header>
+      <figure class="islands reveal"><img src="./img/shipped-islands.webp" width="1280" height="720" loading="lazy" alt="A glowing honey flight path winding between floating islands, each holding an artifact: a pixel knight, a trance crystal, a claw machine, a winged eye, a pet egg, a film reel, a synth and a paint palette." /></figure>
+      <div class="tl-controls"><button type="button" class="round" id="tl-prev" aria-label="Earlier">←</button><button type="button" class="round" id="tl-next" aria-label="Later">→</button></div>
+      <ol class="timeline" id="timeline" tabindex="0" aria-label="Timeline of shipped work"></ol>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules" class="section" data-section="rules">
+      <header class="sec-head reveal"><p class="kicker">07 · The comb</p><h2>Twelve rules we keep</h2><p class="sec-lede">Short enough to remember, strict enough to trust. Hover or focus a cell.</p></header>
+      <ul class="comb" id="comb"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="foot-mark" viewBox="0 0 40 48" aria-hidden="true"><use href="#hexstack"/></svg>
+    <p><strong>FLIGHT PATHS</strong> · written and built by MR.INDIA for and with Kyle Durepos · December 2026.</p>
+    <p class="fine">Night Hive palette from rizzstack. Illustrations generated for this site. Facts come from our shared working record; dates are when things happened.</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

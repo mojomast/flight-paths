@@ -1,0 +1,10 @@
+{
+  "name": "flight-paths",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FLIGHT PATHS — how Kyle Durepos and MR.INDIA build together.",
+  "type": "module",
+  "scripts": { "check": "node scripts/check.mjs", "serve": "python3 -m http.server 8080" },
+  "devDependencies": { "puppeteer-core": "^24.0.0" },
+  "license": "MIT"
+}
